@@ -1,0 +1,29 @@
+ALPHA GALLERY — DATE METADATA FORMAT
+
+PURPOSE
+Assign a manual date/time to existing media records. A manual date always overrides the detected/import date.
+
+SUPPORTED BLOCKS
+$date 2026-12-04$ photo1.jpg photo2.mp4 video3.mp4 $
+
+$date 2026-12-04T18:35:00+06:00$ photo1.jpg video1.mp4 $
+
+DATE FORMATS
+- YYYY-MM-DD
+- ISO 8601 date-time, including timezone when known:
+  YYYY-MM-DDTHH:mm:ss+06:00
+- A timezone-free ISO date-time is interpreted in the browser's local timezone.
+
+MATCHING
+Each filename/title is matched exactly against the gallery's existing records.
+- Exactly one match: date is applied.
+- No match: reported as an issue.
+- More than one match: treated as ambiguous and not changed.
+- Malformed date or empty filename list: reported as an issue.
+
+IMPORTANT
+- Import media into ALPHA GALLERY before importing date metadata.
+- Use filenames without spaces in this starter version.
+- Manual date overrides are stored separately from the detected/effective import date.
+- The import process does not rename files or modify original media.
+- Keep a backup of your metadata text file.
